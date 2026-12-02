@@ -1,0 +1,6 @@
+kubeconfig.local
+.mcp.json
+.mcp.json.disabled
+.vscode/mcp.json
+__pycache__/
+*.pyc
