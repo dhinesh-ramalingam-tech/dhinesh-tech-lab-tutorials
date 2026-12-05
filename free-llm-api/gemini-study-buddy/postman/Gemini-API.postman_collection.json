@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Gemini API (Interactions) - Dhinesh Tech Lab",
+    "description": "Free Gemini API demo. Set GEMINI_API_KEY in the 'Gemini' environment (type: secret). Stay on the Free Tier: paid tier is billed per usage in USD.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "MODEL",
+      "value": "gemini-3.8-flash"
+    },
+    {
+      "key": "LAST_ID",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Explain AI in one line",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.collectionVariables.set('LAST_ID', j.id);",
+              "const out = (j.steps || []).filter(s => s.type === 'model_output').flatMap(s => s.content || []).filter(c => c.type === 'text').map(c => c.text).join('');",
+              "console.log('Gemini says:', out);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-goog-api-key",
+            "value": "{{GEMINI_API_KEY}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Api-Revision",
+            "value": "2026-05-20"
+          }
+        ],
+        "url": {
+          "raw": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "protocol": "https",
+          "host": [
+            "generativelanguage",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1beta",
+            "interactions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{MODEL}}\",\n  \"input\": \"Explain AI in one line\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Follow-up (remembers the chat)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-goog-api-key",
+            "value": "{{GEMINI_API_KEY}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Api-Revision",
+            "value": "2026-05-20"
+          }
+        ],
+        "url": {
+          "raw": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "protocol": "https",
+          "host": [
+            "generativelanguage",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1beta",
+            "interactions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{MODEL}}\",\n  \"input\": \"Now explain it to a 5 year old\",\n  \"previous_interaction_id\": \"{{LAST_ID}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3. With a system instruction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-goog-api-key",
+            "value": "{{GEMINI_API_KEY}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Api-Revision",
+            "value": "2026-05-20"
+          }
+        ],
+        "url": {
+          "raw": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "protocol": "https",
+          "host": [
+            "generativelanguage",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1beta",
+            "interactions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{MODEL}}\",\n  \"input\": \"What is an API?\",\n  \"system_instruction\": \"You are a friendly tutor. Answer in 2 short sentences with one analogy.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

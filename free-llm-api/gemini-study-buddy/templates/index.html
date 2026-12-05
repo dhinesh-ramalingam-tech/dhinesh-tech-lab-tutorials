@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Study Buddy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="sb">
+    <header class="sb-head">
+      <div class="sb-logo">✦</div>
+      <div>
+        <b>Gemini Study Buddy</b>
+        <small>Powered by {{ model }} · free tier</small>
+      </div>
+      <button class="ghost" id="newChat" title="Start a new conversation">New chat</button>
+    </header>
+
+    <nav class="sb-modes" id="modes">
+      <button class="chip on" data-mode="explain">💡 Explain simply</button>
+      <button class="chip" data-mode="quiz">🧠 Quiz me</button>
+      <button class="chip" data-mode="summarize">📝 Summarize</button>
+    </nav>
+
+    <main class="sb-chat" id="chat">
+      <div class="msg ai">Hi! I'm your Study Buddy 👋 Pick a mode and ask me anything.</div>
+    </main>
+
+    <form class="sb-input" id="form">
+      <input id="input" autocomplete="off" placeholder="Ask anything… e.g. What is an API? Explain like I'm 10">
+      <button type="submit" id="send">Send ➤</button>
+    </form>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
