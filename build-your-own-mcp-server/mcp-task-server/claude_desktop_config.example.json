@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "task-manager": {
+      "command": "uv",
+      "args": ["--directory", "C:\\Users\\YOU\\mcp-task-server", "run", "task-mcp"],
+      "env": { "TASK_MCP_DB": "C:\\Users\\YOU\\.task_mcp\\tasks.db" }
+    }
+  }
+}
