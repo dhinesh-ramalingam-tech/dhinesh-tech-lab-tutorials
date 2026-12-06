@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Groq API (free tier) - Dhinesh Tech Lab",
+    "description": "Set GROQ_API_KEY in the 'Groq' environment (type: secret). Free tier: no card needed; over the limit you get HTTP 429, not a bill.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{GROQ_API_KEY}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "MODEL",
+      "value": "llama-3.3-70b-versatile"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Explain AI in one line",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "console.log('Groq says:', pm.response.json().choices[0].message.content);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.groq.com/openai/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "groq",
+            "com"
+          ],
+          "path": [
+            "openai",
+            "v1",
+            "chat",
+            "completions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{MODEL}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Explain AI in one line\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Text \u2192 Diagram prompt (Mermaid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.groq.com/openai/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "groq",
+            "com"
+          ],
+          "path": [
+            "openai",
+            "v1",
+            "chat",
+            "completions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"model\": \"{{MODEL}}\",\n  \"temperature\": 0.5,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You turn any topic into a clear, accurate Mermaid diagram. Reply with ONLY the Mermaid code: no explanation, no markdown code fences, no comments.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Topic: How UPI payment works\\nDraw a top-down flowchart. First line: flowchart TD. Use 5 to 12 nodes with short ids (A, B, C...). Put every label in double quotes.\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "3. List available models",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.groq.com/openai/v1/models",
+          "protocol": "https",
+          "host": [
+            "api",
+            "groq",
+            "com"
+          ],
+          "path": [
+            "openai",
+            "v1",
+            "models"
+          ]
+        }
+      }
+    }
+  ]
+}

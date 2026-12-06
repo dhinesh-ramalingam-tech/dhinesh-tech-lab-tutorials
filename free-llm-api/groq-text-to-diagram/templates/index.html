@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text → Diagram · AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div class="logo">🗺️</div>
+      <div>
+        <h1>Text → Diagram</h1>
+        <small>Type anything. AI draws it. · Groq · {{ model }} · free tier</small>
+      </div>
+    </header>
+
+    <form id="form">
+      <div class="row">
+        <input id="topic" maxlength="500" autocomplete="off"
+               placeholder="e.g. How UPI payment works">
+        <button type="submit" id="go" class="go">Draw it ⚡</button>
+      </div>
+      <div class="chips" id="types">
+        <button type="button" class="chip on" data-type="flowchart">🔀 Flowchart</button>
+        <button type="button" class="chip" data-type="mindmap">🧠 Mind map</button>
+        <button type="button" class="chip" data-type="sequence">↔️ Sequence</button>
+      </div>
+      <div class="examples">
+        Try:
+        <button type="button" class="ex" data-type="flowchart">How UPI payment works</button>
+        <button type="button" class="ex" data-type="mindmap">Python learning roadmap</button>
+        <button type="button" class="ex" data-type="sequence">How login with Google works</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" hidden>
+      <div class="bar">
+        <span id="status"></span>
+        <span class="tools">
+          <button type="button" id="copy" class="ghost">Copy code</button>
+          <button type="button" id="download" class="ghost">Download SVG</button>
+        </span>
+      </div>
+      <div id="diagram" class="diagram"></div>
+      <details>
+        <summary>Mermaid code</summary>
+        <pre id="code"></pre>
+      </details>
+    </section>
+  </main>
+  <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
