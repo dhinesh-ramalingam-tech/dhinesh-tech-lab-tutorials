@@ -1,0 +1,28 @@
+[project]
+name = "india-money-mcp"
+version = "1.0.0"
+description = "A beginner-friendly MCP server (GST, EMI, SIP, rupee formatting) built to learn MCP Inspector."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=2.3,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "anyio>=4",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
