@@ -1,0 +1,23 @@
+# Test runs on 2026-12-07 17:49 UTC | 2 vCPU Linux cloud VM | rustc 1.97.0 (2d8144b78 2026-07-07)
+## TEST 1: one agent step glue (3 runs each)
+python 3.15.2 | one agent step (parse+validate+tool+serialize): 5.61 µs
+python 3.15.2 | one agent step (parse+validate+tool+serialize): 5.43 µs
+python 3.15.2 | one agent step (parse+validate+tool+serialize): 5.61 µs
+rust | one agent step (parse+validate+tool+serialize): 0.40 µs
+rust | one agent step (parse+validate+tool+serialize): 0.40 µs
+rust | one agent step (parse+validate+tool+serialize): 0.41 µs
+result: {"base_price":1000.0,"cgst":90.0,"sgst":90.0,"total_price":1180.0}
+result: {"base_price":1000.0,"cgst":90.0,"sgst":90.0,"total_price":1180.0}
+## TEST 2+3: CPU-bound primes, GIL vs free-threaded, vs Rust
+python 3.15.2 free-threaded-build=False GIL-enabled=True
+primes below 300,000: 25997 (threads: 25997)
+1 thread: 0.44 s | 2 threads: 0.46 s | speed-up: 0.96x
+python 3.15.2 free-threaded-build=True GIL-enabled=False
+primes below 300,000: 25997 (threads: 25997)
+1 thread: 0.50 s | 2 threads: 0.29 s | speed-up: 1.75x
+rust | primes below 300,000: 25997 | 1 thread: 0.025 s
+## TEST 4: idle memory RSS (KB)
+ 2120 rsbench/target/release/idle
+25664 .venv/bin/python idle.py
+Terminated
+TEST 5: one by one: 3.00 s | concurrently (asyncio.gather): 1.00 s
